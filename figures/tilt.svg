@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
+  <title id="title">鍍模板校正 02｜微調 X／Y 旋轉</title>
+  <desc id="desc">固定 Reference Camera。微調繞 X 軸的旋轉時比較上下光點，微調繞 Y 軸的旋轉時比較左右光點。反覆調整，使各光點的失焦絕對值總和最小，並回查中央焦點。右圖對照校正前後的失焦分布。</desc>
+  <defs>
+    <style>
+      text { font-family: 'PingFang TC', 'Noto Sans CJK TC', 'Heiti TC', Arial, sans-serif; fill: #182f42; }
+      .title { font-size: 39px; font-weight: 700; }
+      .kicker { font-size: 15px; font-weight: 700; letter-spacing: 2px; fill: #006964; }
+      .section { font-size: 24px; font-weight: 700; }
+      .part { font-size: 19px; font-weight: 700; }
+      .body { font-size: 17px; }
+      .small { font-size: 14px; }
+      .muted { fill: #405c72; }
+      .teal { fill: #006964; }
+      .blue { fill: #2b618b; }
+      .orange { fill: #943e12; }
+      .bold { font-weight: 700; }
+      .card { fill: #fff; stroke: #dbe6ee; stroke-width: 1.4; }
+      .axis { stroke: #8ca6b7; stroke-width: 1.2; stroke-dasharray: 4 4; }
+      .pair { stroke: #087d75; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="760" fill="#f1f6fa"/>
+  <rect x="48" y="32" width="6" height="83" rx="3" fill="#087d75"/>
+  <text x="72" y="49" class="kicker">鍍模板校正流程 · 02 / 02</text>
+  <text x="70" y="92" class="title">微調鍍模板的 X／Y 旋轉</text>
+  <text x="72" y="124" class="body muted">固定 Reference Camera，以第一步的 Z 為基準，交替微調兩軸，使全區失焦量最小。</text>
+
+  <g aria-label="X 軸與 Y 軸的微調方式">
+    <rect x="48" y="157" width="431" height="420" rx="16" class="card"/>
+    <text x="72" y="196" class="section">先看兩側，再微調旋轉</text>
+    <text x="72" y="223" class="small muted">以鍍模板正視方向定義 X 水平、Y 垂直。</text>
+
+    <rect x="72" y="246" width="383" height="106" rx="10" fill="#f2f6fa"/>
+    <rect x="85" y="258" width="112" height="82" rx="7" fill="#e5eef5" stroke="#afc3d1" stroke-width="1.2"/>
+    <path d="M96 299 H185" class="axis"/>
+    <path d="M141 272 V327" class="pair"/>
+    <circle cx="141" cy="272" r="5.4" fill="#087d75"/>
+    <circle cx="141" cy="327" r="5.4" fill="#087d75"/>
+    <circle cx="110" cy="299" r="3.3" fill="#b0c1cd"/>
+    <circle cx="172" cy="299" r="3.3" fill="#b0c1cd"/>
+    <circle cx="141" cy="299" r="4" fill="#fff" stroke="#7895a8" stroke-width="1.5"/>
+    <text x="181" y="288" class="small muted">X</text>
+    <text x="213" y="278" class="part teal">繞 X 軸旋轉</text>
+    <text x="213" y="304" class="body">比較上、下光點的</text>
+    <text x="213" y="328" class="body">最佳焦點 Z。</text>
+
+    <rect x="72" y="364" width="383" height="106" rx="10" fill="#f2f6fa"/>
+    <rect x="85" y="376" width="112" height="82" rx="7" fill="#e5eef5" stroke="#afc3d1" stroke-width="1.2"/>
+    <path d="M141 385 V450" class="axis"/>
+    <path d="M110 417 H172" class="pair"/>
+    <circle cx="110" cy="417" r="5.4" fill="#087d75"/>
+    <circle cx="172" cy="417" r="5.4" fill="#087d75"/>
+    <circle cx="141" cy="390" r="3.3" fill="#b0c1cd"/>
+    <circle cx="141" cy="445" r="3.3" fill="#b0c1cd"/>
+    <circle cx="141" cy="417" r="4" fill="#fff" stroke="#7895a8" stroke-width="1.5"/>
+    <text x="150" y="391" class="small muted">Y</text>
+    <text x="213" y="396" class="part teal">繞 Y 軸旋轉</text>
+    <text x="213" y="422" class="body">比較左、右光點的</text>
+    <text x="213" y="446" class="body">最佳焦點 Z。</text>
+
+    <text x="74" y="512" class="small muted">每次微轉一軸，重測各點。沿總失焦量</text>
+    <text x="74" y="536" class="small muted">下降的方向交替微調，最後回查中心焦點。</text>
+  </g>
+
+  <g aria-label="校正前後的失焦分布">
+    <rect x="496" y="157" width="736" height="420" rx="16" class="card"/>
+    <text x="520" y="196" class="section">同一組光點，校正前後對比</text>
+    <text x="520" y="223" class="small muted">沿 Z 掃描取得各點最佳焦點。圓圈越大，偏離基準 Z 越多。</text>
+    <g aria-label="校正前">
+    <text x="687" y="262" text-anchor="middle" class="part orange">校正前</text>
+    <rect x="522" y="279" width="330" height="177" rx="12" fill="#f2f6fa" stroke="#dbe6ee" stroke-width="1.3"/>
+    <path d="M577 367 H797 M687 292 V442" stroke="#b4c6d3" stroke-width="1" stroke-dasharray="4 5"/>
+    <circle cx="605" cy="308" r="21" fill="#dbeaf7" stroke="#356994" stroke-width="1.8"/>
+      <circle cx="605" cy="308" r="2.7" fill="#356994"/>
+      <circle cx="687" cy="308" r="16" fill="#dbeaf7" stroke="#356994" stroke-width="1.8"/>
+      <circle cx="687" cy="308" r="2.7" fill="#356994"/>
+      <circle cx="769" cy="308" r="10" fill="#dbeaf7" stroke="#356994" stroke-width="1.8"/>
+      <circle cx="769" cy="308" r="2.7" fill="#356994"/>
+      <circle cx="605" cy="367" r="14" fill="#dbeaf7" stroke="#356994" stroke-width="1.8"/>
+      <circle cx="605" cy="367" r="2.7" fill="#356994"/>
+      <circle cx="687" cy="367" r="6" fill="#d8eee8" stroke="#087d75" stroke-width="1.8"/>
+      <circle cx="687" cy="367" r="2.7" fill="#087d75"/>
+      <circle cx="769" cy="367" r="14" fill="#fae8db" stroke="#b86232" stroke-width="1.8"/>
+      <circle cx="769" cy="367" r="2.7" fill="#b86232"/>
+      <circle cx="605" cy="426" r="10" fill="#fae8db" stroke="#b86232" stroke-width="1.8"/>
+      <circle cx="605" cy="426" r="2.7" fill="#b86232"/>
+      <circle cx="687" cy="426" r="16" fill="#fae8db" stroke="#b86232" stroke-width="1.8"/>
+      <circle cx="687" cy="426" r="2.7" fill="#b86232"/>
+      <circle cx="769" cy="426" r="21" fill="#fae8db" stroke="#b86232" stroke-width="1.8"/>
+      <circle cx="769" cy="426" r="2.7" fill="#b86232"/>
+    <text x="687" y="485" class="small muted" text-anchor="middle">失焦呈現明顯的方向性</text>
+  </g>
+<g aria-label="校正後">
+    <text x="1041" y="262" text-anchor="middle" class="part teal">校正後</text>
+    <rect x="876" y="279" width="330" height="177" rx="12" fill="#f2f6fa" stroke="#dbe6ee" stroke-width="1.3"/>
+    <path d="M931 367 H1151 M1041 292 V442" stroke="#b4c6d3" stroke-width="1" stroke-dasharray="4 5"/>
+    <circle cx="959" cy="308" r="9" fill="#dbeaf7" stroke="#356994" stroke-width="1.8"/>
+      <circle cx="959" cy="308" r="2.7" fill="#356994"/>
+      <circle cx="1041" cy="308" r="6" fill="#d8eee8" stroke="#087d75" stroke-width="1.8"/>
+      <circle cx="1041" cy="308" r="2.7" fill="#087d75"/>
+      <circle cx="1123" cy="308" r="8" fill="#fae8db" stroke="#b86232" stroke-width="1.8"/>
+      <circle cx="1123" cy="308" r="2.7" fill="#b86232"/>
+      <circle cx="959" cy="367" r="6" fill="#d8eee8" stroke="#087d75" stroke-width="1.8"/>
+      <circle cx="959" cy="367" r="2.7" fill="#087d75"/>
+      <circle cx="1041" cy="367" r="6" fill="#d8eee8" stroke="#087d75" stroke-width="1.8"/>
+      <circle cx="1041" cy="367" r="2.7" fill="#087d75"/>
+      <circle cx="1123" cy="367" r="6" fill="#d8eee8" stroke="#087d75" stroke-width="1.8"/>
+      <circle cx="1123" cy="367" r="2.7" fill="#087d75"/>
+      <circle cx="959" cy="426" r="8" fill="#fae8db" stroke="#b86232" stroke-width="1.8"/>
+      <circle cx="959" cy="426" r="2.7" fill="#b86232"/>
+      <circle cx="1041" cy="426" r="6" fill="#d8eee8" stroke="#087d75" stroke-width="1.8"/>
+      <circle cx="1041" cy="426" r="2.7" fill="#087d75"/>
+      <circle cx="1123" cy="426" r="9" fill="#dbeaf7" stroke="#356994" stroke-width="1.8"/>
+      <circle cx="1123" cy="426" r="2.7" fill="#356994"/>
+    <text x="1041" y="485" class="small muted" text-anchor="middle">整體失焦減少，仍可有殘留</text>
+  </g>
+    <g aria-label="失焦方向圖例">
+      <circle cx="552" cy="529" r="7" fill="#dbeaf7" stroke="#356994" stroke-width="1.6"/>
+      <text x="567" y="535" class="small blue">最佳焦點在較小 Z</text>
+      <circle cx="761" cy="529" r="7" fill="#d8eee8" stroke="#087d75" stroke-width="1.6"/>
+      <text x="776" y="535" class="small teal">接近基準 Z</text>
+      <circle cx="942" cy="529" r="7" fill="#fae8db" stroke="#b86232" stroke-width="1.6"/>
+      <text x="957" y="535" class="small orange">最佳焦點在較大 Z</text>
+    </g>
+  </g>
+
+  <rect x="48" y="599" width="1184" height="101" rx="13" fill="#dcefeb"/>
+  <text x="72" y="638" class="section teal">以全區失焦量判定</text>
+  <text x="340" y="637" class="body bold">總失焦量 ＝ 加總每個光點的 ｜最佳焦點 Z − 基準 Z｜</text>
+  <text x="340" y="670" class="body muted">取絕對值讓焦前、焦後的誤差都計入。旋轉主要修正整體傾斜，場曲等高階誤差可能殘留。</text>
+  <text x="48" y="739" class="small muted">分布為示意，校正前後採同一套圓圈尺度。</text>
+</svg>

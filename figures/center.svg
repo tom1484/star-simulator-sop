@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">鍍模板校正 01｜旋轉中心對焦</title>
+  <desc id="desc">固定已由廠商對齊的 Reference Camera，沿 Z 移動鍍模板，以旋轉中心對應光點最小的位置作為 Z 基準。</desc>
+  <defs>
+    <style>
+      text { font-family: 'PingFang TC', 'Noto Sans CJK TC', 'Heiti TC', Arial, sans-serif; fill: #182f42; }
+      .title { font-size: 39px; font-weight: 700; }
+      .kicker { font-size: 15px; font-weight: 700; letter-spacing: 2px; fill: #006964; }
+      .section { font-size: 24px; font-weight: 700; }
+      .body { font-size: 17px; }
+      .small { font-size: 14px; }
+      .muted { fill: #405c72; }
+      .teal { fill: #006964; }
+      .bold { font-weight: 700; }
+      .card { fill: #fff; stroke: #dbe6ee; stroke-width: 1.4; }
+      .axis { fill: none; stroke: #8198a9; stroke-width: 1.5; stroke-dasharray: 7 5; marker-end: url(#axis-arrow); }
+      .movement { fill: none; stroke: #087d75; stroke-width: 2.1; marker-start: url(#move-arrow); marker-end: url(#move-arrow); }
+    </style>
+    <marker id="axis-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#8198a9"/>
+    </marker>
+    <marker id="move-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#087d75"/>
+    </marker>
+    <radialGradient id="blur-spot">
+      <stop offset="0" stop-color="#f1f6fc" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#b5d0ec" stop-opacity=".66"/>
+      <stop offset=".76" stop-color="#839fba" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#839fba" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="focused-spot">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".28" stop-color="#fff"/>
+      <stop offset=".65" stop-color="#89e6d4" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#89e6d4" stop-opacity="0"/>
+    </radialGradient>
+    <g id="spot-crosshair" fill="none" stroke="#8da9c0" stroke-width="1" stroke-opacity=".5">
+      <path d="M-46 0 H-36 M36 0 H46 M0 -46 V-36 M0 36 V46"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="720" fill="#f1f6fa"/>
+  <rect x="48" y="32" width="6" height="83" rx="3" fill="#087d75"/>
+  <text x="72" y="49" class="kicker">鍍模板校正流程 · 01 / 02</text>
+  <text x="70" y="92" class="title">先對焦鍍模板的旋轉中心</text>
+  <text x="72" y="124" class="body muted">固定 Reference Camera，沿 Z 微調鍍模板，找到旋轉中心對應光點最小的位置。</text>
+
+  <g aria-label="側視圖，調整鍍模板 Z">
+    <rect x="48" y="157" width="536" height="401" rx="16" class="card"/>
+    <text x="72" y="196" class="section">只移動鍍模板的 Z</text>
+    <text x="72" y="223" class="small muted">側視示意</text>
+
+    <text x="181" y="263" class="body bold" text-anchor="middle">鍍模板</text>
+    <text x="423" y="263" class="body bold" text-anchor="middle">Reference Camera</text>
+
+    <path d="M83 330 H543" class="axis"/>
+    <text x="539" y="315" class="small muted" text-anchor="end">光軸 Z</text>
+    <rect x="151" y="278" width="11" height="104" rx="3" fill="none" stroke="#88a3b5" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <rect x="205" y="278" width="11" height="104" rx="3" fill="none" stroke="#88a3b5" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <rect x="176" y="275" width="13" height="110" rx="3" fill="#cce9e2" stroke="#087d75" stroke-width="2"/>
+    <circle cx="182.5" cy="330" r="7" fill="#087d75" stroke="#fff" stroke-width="2"/>
+    <path d="M190 334 L235 366 H273" fill="none" stroke="#087d75" stroke-width="1.4"/>
+    <text x="279" y="371" class="small teal bold">旋轉中心</text>
+
+    <rect x="383" y="301" width="23" height="58" rx="4" fill="#dde8f0" stroke="#36556c" stroke-width="1.7"/>
+    <rect x="406" y="279" width="83" height="102" rx="8" fill="#e6eef5" stroke="#36556c" stroke-width="1.8"/>
+    <line x1="465" y1="294" x2="465" y2="366" stroke="#274c68" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="436" y="405" class="small muted" text-anchor="middle">廠商已對齊，保持固定</text>
+
+    <line x1="140" y1="414" x2="227" y2="414" class="movement"/>
+    <text x="183.5" y="441" text-anchor="middle" class="body teal bold">微調 Z</text>
+
+    <rect x="72" y="485" width="488" height="45" rx="8" fill="#e7f4f0"/>
+    <text x="89" y="512" class="small teal">對焦時先固定 X／Y 旋轉，持續觀察同一個光點。</text>
+  </g>
+
+  <g aria-label="Reference Camera 拍到的三種對焦狀態">
+    <rect x="609" y="157" width="623" height="401" rx="16" class="card"/>
+    <text x="633" y="196" class="section">相機畫面比較</text>
+    <text x="633" y="223" class="small muted">三張畫面都看旋轉中心對應的光點。</text>
+
+    <rect x="634" y="260" width="171" height="146" rx="12" fill="#172b40"/>
+    <rect x="824" y="260" width="192" height="146" rx="12" fill="#172b40" stroke="#087d75" stroke-width="4"/>
+    <rect x="1035" y="260" width="171" height="146" rx="12" fill="#172b40"/>
+    <use xlink:href="#spot-crosshair" x="719.5" y="333"/>
+    <use xlink:href="#spot-crosshair" x="920" y="333"/>
+    <use xlink:href="#spot-crosshair" x="1120.5" y="333"/>
+    <circle cx="719.5" cy="333" r="36" fill="url(#blur-spot)"/>
+    <circle cx="920" cy="333" r="13" fill="url(#focused-spot)"/>
+    <circle cx="1120.5" cy="333" r="35" fill="url(#blur-spot)"/>
+
+    <text x="719.5" y="438" text-anchor="middle" class="body muted">Z 偏向一側</text>
+    <text x="920" y="438" text-anchor="middle" class="body teal bold">最佳焦點</text>
+    <text x="1120.5" y="438" text-anchor="middle" class="body muted">Z 偏向另一側</text>
+    <rect x="839" y="460" width="162" height="38" rx="8" fill="#e7f4f0"/>
+    <text x="920" y="485" text-anchor="middle" class="small teal bold">光點最小</text>
+    <text x="633" y="530" class="small muted">光點大小為示意。實作可用同一套星點 σ 計算比較各 Z 位置。</text>
+  </g>
+
+  <rect x="48" y="582" width="1184" height="70" rx="13" fill="#dcefeb"/>
+  <text x="72" y="624" class="section teal">記下 Z 基準</text>
+  <text x="272" y="624" class="body">把光點最小時的 Z 位置留作下一步調整 X／Y 旋轉的起點。</text>
+  <text x="48" y="693" class="small muted">示意圖，零件位置與尺寸未按比例。</text>
+</svg>
