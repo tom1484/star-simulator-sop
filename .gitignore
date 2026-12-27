@@ -1,0 +1,3 @@
+build/
+figures/*.pdf.tmp
+.DS_Store
