@@ -25,7 +25,7 @@
   <rect x="48" y="32" width="6" height="83" rx="3" fill="#087d75"/>
   <text x="72" y="49" class="kicker">鍍模板校正流程 · 02 / 02</text>
   <text x="70" y="92" class="title">微調鍍模板的 X／Y 旋轉</text>
-  <text x="72" y="124" class="body muted">先掃 Z 估算兩軸角度，調完兩軸再重掃。誤差夠小後，才逐軸微調。</text>
+  <text x="72" y="124" class="body muted">先掃 Z 估算兩軸角度，調完兩軸再重掃。整片傾斜已難以分辨時，再逐軸微調。</text>
 
   <g aria-label="X 軸與 Y 軸的微調方式">
     <rect x="48" y="157" width="431" height="420" rx="16" class="card"/>

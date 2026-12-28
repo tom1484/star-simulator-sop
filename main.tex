@@ -2,68 +2,76 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=19mm]{geometry}
 \usepackage{xeCJK,fontspec,graphicx,xcolor,tabularx,array}
-\IfFontExistsTF{Noto Sans CJK TC}{\setCJKmainfont{Noto Sans CJK TC}[AutoFakeBold=2]}{\IfFontExistsTF{Noto Sans TC}{\setCJKmainfont{Noto Sans TC}[AutoFakeBold=2]}{\setCJKmainfont{FandolHei-Regular}[AutoFakeBold=2]}}
+\IfFontExistsTF{STHeitiTC-Light}{\setCJKmainfont{STHeitiTC-Light}[BoldFont=STHeitiTC-Medium]}{\IfFontExistsTF{Noto Sans CJK TC}{\setCJKmainfont{Noto Sans CJK TC}[AutoFakeBold=2]}{\IfFontExistsTF{Noto Sans TC}{\setCJKmainfont{Noto Sans TC}[AutoFakeBold=2]}{\setCJKmainfont{FandolHei-Regular}[AutoFakeBold=2]}}}
 \usepackage[hidelinks]{hyperref}
 \definecolor{deep}{HTML}{173449}\definecolor{sea}{HTML}{006D68}
 \color{deep}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\linespread{1.13}\raggedbottom
-\newcommand{\head}[1]{\noindent{\small 工程試作版 v0.3\hfill 鍍模板校正 SOP}\par\medskip{\LARGE\bfseries #1}\par\medskip}
+\newcommand{\head}[1]{\noindent{\small 工程試作版 v0.4\hfill 鍍模板校正 SOP}\par\medskip{\LARGE\bfseries #1}\par\medskip}
 \newcommand{\act}[2]{{\color{sea}\bfseries #1}\quad #2\par}
 \newcommand{\methodref}[1]{\href{https://github.com/tom1484/star-simulator-sop/blob/main/focus-analysis.md}{\textcolor{sea}{《全點掃 Z 與 X/Y 調整判讀》第 #1 節}}}
 \begin{document}
 \head{1　建立光路與固定基準}
+\act{這次要調什麼}{固定準直鏡和參考相機（RC）。先沿 Z 移動鍍模板，讓旋轉中心的孔對焦。再轉動模板，讓整片的孔盡量在同一個 Z 位置對焦。}
 \includegraphics[width=\linewidth]{figures/setup.pdf}\par
-\act{取得作業條件}{領取已核准的設備清單、安裝圖、點位圖和作業紀錄表。核對模板、準直鏡、相機及濾片編號，確認相機的無限遠校正與鎖焦狀態。缺少必要設定時，標記為試作。}
-\act{就位與走線}{依圖清潔底座與鏡座接觸面，放置準直鏡與相機。核對定位銷或指定定位座已落座，鏡頭及機身依圖支撐。線材留鬆後在底座側固定。}
-\act{定位與鎖固}{治具設計時應盡量對齊 RC 與準直鏡的光軸，並確保拆裝後能鎖回相同的相對位置。小幅光軸偏差通常幾乎不影響鍍模板繞 X、Y 軸的旋轉與 Z 位置調整。}
-\act{進入點位檢查}{確認中心孔編號、定位座落座及鎖焦狀態，才開始第 2 頁。若焦位紀錄缺失，先交負責人確認，再判定能否驗收絕對焦位。}
+\act{把固定件裝好}{清潔底座與鏡座接觸面，讓鏡座落座並鎖固。鏡頭與機身要有支撐，線材留一段鬆弧，再固定到底座。RC 與準直鏡拆裝後應能鎖回相同的相對位置。}
+\act{辨識要觀察的孔}{找到鍍模板旋轉中心的孔，在 RC 畫面上認出同一點。治具讓兩支鏡頭的光軸盡量對齊，中心孔可以稍微偏軸。}
+\act{焦點基準}{RC 由廠商完成內部對焦與對齊，量測期間保持鎖焦。若實際波段下的無限遠焦位仍待確認，後續先記錄各孔相對焦位，絕對焦位標為待確認。}
 \clearpage
-\head{2　確認量測範圍}
+\head{2　確認要追蹤的光點}
 \includegraphics[width=\linewidth]{figures/check.pdf}\par
-\act{逐點查遮光}{依點位圖選取中心、邊緣與四角。依核准方法觀察各點的相機入瞳，保存代表影像。發現光束未蓋滿入瞳時，先檢查距離、偏心與濾片框遮擋。}
-\act{固定拍攝設定}{關閉自動曝光、增益與銳化，採用核准曝光、幀數和取樣窗。逐點核對無飽和、無截斷且互不重疊，保留原始影像。}
-\act{記下起點}{記錄平台零點、正方向、當前讀值、鎖固順序及旋轉中心光點編號。後續均從同一方向接近 Z 讀值。}
-\act{放行}{在點位圖勾選每一個工單指定孔。全數可量測且影像有效才進入中心對焦。有遮擋或飽和的點先排除原因、重拍，保留同一點集。}
+\act{標出同一組孔}{中心、邊緣、角落是三類位置。圖中的綠點各示範一類。初版以九孔說明，在 RC 影像標出中心、上、下、左、右及四角，核對模板正方向。之後每輪都追蹤同一組孔。}
+\act{在相機畫面逐孔檢查}{固定曝光與增益。每個光點都要看得到完整外緣，最亮處沒有飽和，取樣框內只包含這個光點及附近背景。若有重疊或切邊，先調整設定再試拍。曝光與每位置拍攝幀數待定，記下實際使用值。}
+\act{治具另需確認入瞳}{入瞳是 RC 從前方接收光束的有效開口。每個孔的光束應蓋住它。相機影像看得到光點，仍可能有部分光束被截掉。入瞳觀察方式待定，尚未觀察時另記「覆蓋待確認」。}
 \clearpage
 \head{3　沿 Z 對焦旋轉中心}
 \includegraphics[width=\linewidth]{figures/center.pdf}\par
-\act{粗掃}{固定相機與兩個旋轉軸。依工單的範圍及步距移動模板，每次等平台穩定再取像。取樣窗跟隨中心光點並扣除背景，以核准的星點寬度量測方式記錄每個位置的結果。}
-\act{細掃}{找出中心星點最小的區域，改用細步距掃描並保留最低點兩側各至少兩個有效位置。若最低值落在掃描端點，檢查行程後重新掃描。}
-\act{記錄中心最佳 Z}{量測程式用最低點附近的星點寬度平方擬合曲線。確認曲線開口向上、最低點落在取樣區內，再回到該位置拍攝確認。試作建議重掃三次。各次結果符合工單重複性要求，才記錄中心最佳 Z，作為第 4 頁首輪掃描的起點。若差異過大，檢查單向進給、光點追蹤及步距，再重掃。寬度及焦位取法見\methodref{1、2}。}
+\act{先找最小光點落在哪一段}{固定 X、Y 角度，逐步移動模板，每個位置都記下平台 Z 和中心光點的寬度。靠近焦點時光點縮小，越過焦點後又變大。若一路縮小到最後一個位置，先確認剩餘行程，再往那一側多掃幾點。}
+\act{在最小處附近細掃}{縮小步距，在最小光點兩側都取像。找出中心孔最清晰的 Z，回到該讀值拍照確認。每次從相同方向接近讀值，減少旋鈕換向產生的空行程。粗細步距及範圍待定。}
+\act{量出重掃會差多少}{保持角度，重做同一段掃描，記下每次中心最佳 Z 和最大、最小讀值之差。回到中心最佳 Z，作為下一頁的起點。若曲線幾乎平坦或最低點仍在端點，先改善掃描再估角度。光點寬度及焦位的計算見\methodref{1、2}。}
 \clearpage
 \head{4　調整繞 X、Y 的角度}
 \includegraphics[width=\linewidth]{figures/tilt.pdf}\par
-\act{1. 掃 Z，量出每個孔的焦位差}{固定 X、Y 角度，掃 Z 拍攝所有指定孔。找出每個孔最清晰的 Z，和中心孔最佳 Z 相減，保留正負號。缺少可靠焦位的孔先補掃。}
-\act{2. 一輪調完兩軸，再重掃}{用全點焦位差估算 X、Y 各要轉多少。依估算值調完兩軸，再掃一次同一組孔。以新資料重算角度，重複到最差孔的焦位差絕對值降至工單的微調門檻。若誤差持續變大，回到較佳設定，核對角度正負方向。}
-\act{3. 最後逐軸微調，看兩側是否更對稱}{先繞 X 試一小步，重掃，比較上、下相對孔的焦位差是否更接近。再繞 Y 以同樣方式比較左、右。兩側差距縮小超過重掃波動才保留，否則回退。保留一步後，重新確認另一方向。}
-\act{結束}{兩軸試調都無明顯改善，且中心與最差孔符合鎖固前上限，即進入第 5 頁。若已無改善但仍超限，保存分布交工程負責人判讀。角度估算、對稱性判讀與算例見\methodref{2、3}。}
+\act{1. 看整片往哪邊傾}{固定角度，沿 Z 掃描，每個 Z 都拍全部光點。找出每孔最清晰的 Z，減去中心孔最佳 Z，保留正負號。若某孔的光點一路縮小到端點，擴大掃描到能找到它的最低點。}
+\act{2. 雙軸調完，再掃一次}{用全部孔的焦位差估算 X、Y 各要轉多少。先記下兩軸讀值，調完兩軸再重掃。重複到兩軸剩餘修正量已小於平台能可靠調出的角度，或傾斜已小到在固定角度重掃時分辨不出。四角若仍有接近的同向偏差，先記下殘差。}
+\act{3. 最後逐軸看對稱性}{繞 X 試一小步，重掃，比較同欄上、下孔的最佳 Z 是否更接近。繞 Y 則比較同列左、右孔。先在角度不變時重掃，量出這些點對差距本來會波動多少。改善超過這個波動才保留，否則退回原讀值。}
+\act{停在哪裡}{兩軸都試過，點對已無可辨識的改善，就記下最後保留的角度、中心最佳 Z 與最差孔的偏差，進入鎖固比較。可接受的剩餘偏差待定。估算方式與九孔示例見\methodref{2、3}。}
 \clearpage
-\head{5　鎖固、複驗與簽核}
-\act{鎖固前}{在工作 Z 保存各點的星點影像、最佳 Z 與有正負號的失焦量。記錄中心、最差點及兩軸最終讀值。}
-\act{鎖固後}{依指定順序與扭力鎖固。記錄最終工作 Z，使用原點位與拍攝條件重測。各點都對照實際鎖固工作 Z，保留中心孔本身的偏差。機構容許時重掃 Z 並回到最終鎖固位置。若不能掃 Z，使用已核准且經驗證的替代量測程序。只有寬度時，需能判定鎖固變化上限才能驗收。}
-\act{驗收與異常}{逐項核對中心偏差、最大失焦及最大鎖固變化，各項實測值加對應不確定度，均須在核准上限內。前後資料換算見\methodref{4}。若中心漂移，檢查鎖固與平台耦合並重做中心對焦。若四角有殘差，保存分布交工程負責人判讀。}
-\act{紀錄與簽核}{填寫下一頁紀錄表並附逐點資料、原始影像與前後結果。操作人簽名，工程負責人覆核。缺少允收值或量測證據時填「待判定」。}
-\clearpage
-\head{作業紀錄}
-模板編號 \hrulefill\quad 日期 \hrulefill\quad 操作人 \hrulefill\par
-設備及作業條件單號 \hrulefill\quad 校正報告 \hrulefill\par
-濾片與波段 \hrulefill\quad 曝光／增益 \hrulefill\quad 幀數 \hrulefill\par
-掃描範圍與粗／細步距（µm）\hrulefill\quad 重複次數 \hrulefill\par
-工作 Z（µm）鎖固前 \hrulefill\quad 鎖固後 \hrulefill\par
-旋轉軸設定與鎖固扭力 \hrulefill\par
+\head{5　鎖固有沒有帶動模板}
+\act{鎖固前留一組可比較的資料}{把模板停在最後選定的工作 Z，記下 Z 與兩軸讀值，拍下整組孔。保存最後一次掃描的各孔最佳 Z。鎖固順序與扭力待定，試作時記下實際鎖了哪裡、怎麼鎖。}
+\act{鎖固後先在原位拍照}{保持 RC、光圈、曝光與點位不變。比較相同孔在鎖前、鎖後是否變寬或移位，並記錄平台讀值。先保留鎖固造成的變化，再決定是否重新調整。}
+
 \medskip
-下表以 µm 記錄。失焦量為該點最佳 Z 減去當輪工作 Z。資料包含逐點相機校正。點位超過九個時附表。\par
-\renewcommand{\arraystretch}{1.55}
-\begin{tabularx}{\linewidth}{|l|X|X|X|X|}\hline
-點位 & 初始失焦 & 鎖固前 & 鎖固後 & 前後差的絕對值\\\hline
-中心&&&&\\\hline 上&&&&\\\hline 下&&&&\\\hline 左&&&&\\\hline 右&&&&\\\hline 左上&&&&\\\hline 右上&&&&\\\hline 左下&&&&\\\hline 右下&&&&\\\hline
-\end{tabularx}
-各點絕對值總和（µm）　初始 \hrulefill\quad 微調後 \hrulefill\quad 鎖固後 \hrulefill\par
-\begin{tabularx}{\linewidth}{|l|X|X|X|}\hline
-驗收項目（µm）& 允收上限 & 實測值 & 不確定度\\\hline
-中心偏差&&&\\\hline 最差點失焦&&&\\\hline 最大鎖固變化&&&\\\hline
-\end{tabularx}
-最差點編號 \hrulefill\quad 原始資料位置 \hrulefill\par
-逐輪附件（雙軸調整量、最差孔、微調前後點對差距與保留／回退）\hrulefill\par
-微調進入門檻／點對波動（µm）\hrulefill\quad 異常／重做紀錄 \hrulefill\par
-結果（圈選）　合格　／　重做　／　待判定\qquad 覆核 \hrulefill
+{\large\bfseries 依治具能做的量測，選一種記法}\par
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}X@{}}
+\textbf{量測條件} & \textbf{能得到的結果}\\ \hline
+保持最終鎖固狀態，仍能掃出焦位 & 用同一座標原點重掃，再回到並核對鎖固工作位置。比較各孔鎖前、鎖後相對實際工作 Z 的焦位差。保留中心孔自己的變化，整片一起移動也能被看見。\\ \hline
+Z 已鎖死，只能取得單張影像 & 記錄各孔鎖前、鎖後的影像位置和寬度。記錄表的鎖後焦位欄填「未量」。單張影像能顯示變化，但僅憑光點變寬無法判斷 Z 移動的方向與大小。\\ \hline
+\end{tabularx}\par
+\medskip
+\act{治具要解決的問題}{若試作需要量出鎖固偏移多少 µm，設計時就要預留一種保持最終鎖固狀態的焦位量測方式。具體做法及容許偏移待定。前後資料的換算見\methodref{4}。}
+\clearpage
+\head{6　試作紀錄}
+模板／點位圖 \hrulefill\quad 日期 \hrulefill\quad 資料檔位置 \hrulefill\par
+RC／準直鏡／濾片 \hrulefill\quad 入瞳觀察結果 \hrulefill\par
+曝光／增益／幀數 \hrulefill\quad Z 掃描範圍與粗、細步距 \hrulefill\par
+不動角度重掃所得的波動（µm）　中心 Z \hrulefill　上下孔差距 \hrulefill　左右孔差距 \hrulefill\par
+\medskip
+{\large\bfseries 每調一輪就填一列}\par
+X、Y 填調整後的實際讀值，角度單位 \hrulefill。上下、左右填各組相對孔最佳 Z 差距的平均值。Z 與差距用 µm，列數不足可續頁。\par
+\renewcommand{\arraystretch}{1.65}
+\begin{tabularx}{\linewidth}{|l|X|X|X|X|X|l|}\hline
+輪次 & X 讀值 & Y 讀值 & 中心最佳 Z & 上下差距 & 左右差距 & 保留／退回哪輪\\\hline
+起始&&&&&&\\\hline 1&&&&&&\\\hline 2&&&&&&\\\hline 3&&&&&&\\\hline
+\end{tabularx}\par
+\medskip
+{\large\bfseries 九孔焦位紀錄（µm）}\par
+各輪工作 Z（µm）　初始 \hrulefill　鎖前 \hrulefill　鎖後 \hrulefill\par
+每孔填「最佳 Z 減該輪工作 Z」，保留正負號。若鎖後只拍影像，焦位與變化欄填「未量」，在備註記影像差異。\par
+\begin{tabularx}{\linewidth}{|l|X|X|X|X|X|}\hline
+孔位 & 初始 & 鎖前 & 鎖後 & 鎖後減鎖前 & 備註\\\hline
+中心&&&&&\\\hline 上&&&&&\\\hline 下&&&&&\\\hline 左&&&&&\\\hline 右&&&&&\\\hline 左上&&&&&\\\hline 右上&&&&&\\\hline 左下&&&&&\\\hline 右下&&&&&\\\hline
+\end{tabularx}\par
+最後保留輪次 \hrulefill　鎖前最差孔／偏差 \hrulefill　鎖固方式 \hrulefill\par
+鎖固後觀察／下次要改善的地方 \hrulefill\par
 \end{document}
