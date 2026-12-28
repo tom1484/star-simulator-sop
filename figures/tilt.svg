@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
   <title id="title">鍍模板校正 02｜微調 X／Y 旋轉</title>
-  <desc id="desc">固定 Reference Camera。微調繞 X 軸的旋轉時比較上下光點，微調繞 Y 軸的旋轉時比較左右光點。反覆調整，使各光點的失焦絕對值總和最小，並回查中央焦點。右圖對照校正前後的失焦分布。</desc>
+  <desc id="desc">固定 Reference Camera。微調繞 X 軸的旋轉時比較上下光點，微調繞 Y 軸的旋轉時比較左右光點。先依全點焦位差調整兩軸，再逐軸微調確認對稱性。右圖對照校正前後的失焦分布。</desc>
   <defs>
     <style>
       text { font-family: 'PingFang TC', 'Noto Sans CJK TC', 'Heiti TC', Arial, sans-serif; fill: #182f42; }
@@ -25,11 +25,11 @@
   <rect x="48" y="32" width="6" height="83" rx="3" fill="#087d75"/>
   <text x="72" y="49" class="kicker">鍍模板校正流程 · 02 / 02</text>
   <text x="70" y="92" class="title">微調鍍模板的 X／Y 旋轉</text>
-  <text x="72" y="124" class="body muted">固定兩軸掃 Z，找出各孔最清晰的位置。每次只試轉一軸，再掃同一組孔驗證。</text>
+  <text x="72" y="124" class="body muted">先掃 Z 估算兩軸角度，調完兩軸再重掃。誤差夠小後，才逐軸微調。</text>
 
   <g aria-label="X 軸與 Y 軸的微調方式">
     <rect x="48" y="157" width="431" height="420" rx="16" class="card"/>
-    <text x="72" y="196" class="section">從焦位分布選擇試調軸</text>
+    <text x="72" y="196" class="section">最後微調：看兩側是否對稱</text>
     <text x="72" y="223" class="small muted">以鍍模板正視方向定義 X 水平、Y 垂直。</text>
 
     <rect x="72" y="246" width="383" height="106" rx="10" fill="#f2f6fa"/>
@@ -60,8 +60,8 @@
     <text x="213" y="422" class="body">比較左、右光點的</text>
     <text x="213" y="446" class="body">最佳焦點 Z。</text>
 
-    <text x="74" y="512" class="small muted">兩軸都有傾斜時，先試預期改善較大的一軸。</text>
-    <text x="74" y="536" class="small muted">重掃後，總量下降超過波動門檻才保留。</text>
+    <text x="74" y="512" class="small muted">每次只微調一軸，再重掃同一組孔。</text>
+    <text x="74" y="536" class="small muted">相對孔的焦位更接近，表示這個方向有改善。</text>
   </g>
 
   <g aria-label="校正前後的失焦分布">
@@ -127,8 +127,8 @@
   </g>
 
   <rect x="48" y="599" width="1184" height="101" rx="13" fill="#dcefeb"/>
-  <text x="72" y="638" class="section teal">以全區失焦量判定</text>
-  <text x="340" y="637" class="body bold">總失焦量 ＝ 加總每個光點的 ｜最佳焦點 Z − 基準 Z｜</text>
-  <text x="340" y="670" class="body muted">取絕對值讓焦前、焦後的誤差都計入。旋轉主要修正整體傾斜，場曲等高階誤差可能殘留。</text>
+  <text x="72" y="638" class="section teal">微調看對稱性</text>
+  <text x="340" y="637" class="body bold">繞 X 比較上下，繞 Y 比較左右。相對孔的最佳 Z 越接近，越對稱。</text>
+  <text x="340" y="670" class="body muted">讀圖時一起看顏色與圈徑。等大的藍圈和橘圈，代表兩孔的焦位位在基準兩側。</text>
   <text x="48" y="739" class="small muted">分布為示意，校正前後採同一套圓圈尺度。</text>
 </svg>
